@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Solicitud: «Aprobar» va a la cola de un grupo funcional y «Confirmar» vuelve a quien inició el proceso.
+     GRUPO_APROBADORES es un marcador: probar.py lo cambia por el id del grupo funcional que crea
+     (en el App Designer se elige el grupo en «Asignación» → «Grupos candidatos»). -->
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:activiti="http://activiti.org/bpmn"
+             targetNamespace="http://training.aps/identidad">
+  <process id="solicitudIdentidad" name="Solicitud (identidad y permisos)" isExecutable="true">
+    <startEvent id="inicio" activiti:initiator="initiator"/>
+    <sequenceFlow id="f1" sourceRef="inicio" targetRef="aprobar"/>
+    <userTask id="aprobar" name="Aprobar" activiti:candidateGroups="GRUPO_APROBADORES"/>
+    <sequenceFlow id="f2" sourceRef="aprobar" targetRef="confirmar"/>
+    <userTask id="confirmar" name="Confirmar" activiti:assignee="${initiator}"/>
+    <sequenceFlow id="f3" sourceRef="confirmar" targetRef="fin"/>
+    <endEvent id="fin"/>
+  </process>
+</definitions>

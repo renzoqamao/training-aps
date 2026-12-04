@@ -42,6 +42,8 @@
 
 16. [Propiedades de actividad: multiinstancia, asíncrona, exclusiva, compensación y user task](./PropiedadesActividad/propiedadesActividad.md)
 
+17. [Identidad y permisos: tenencia, organización, capacidades, visibilidad y suplantación](./IdentidadPermisos/identidadPermisos.md)
+
 # Ejemplos ejecutables
 
 Varias secciones incluyen una carpeta `ejemplos/` con procesos BPMN y un script `probar.py` que los despliega, los recorre, **comprueba el resultado** (líneas `OK` / `FALLO`) y limpia lo que creó. Todos se probaron en APS 24.4.0.
@@ -55,6 +57,7 @@ Varias secciones incluyen una carpeta `ejemplos/` con procesos BPMN y un script 
 | Mensajes y señales | [`MessageAndSignals/ejemplos/`](./MessageAndSignals/ejemplos/) | mensaje a una ejecución, señal de difusión, inicio por mensaje/señal |
 | Conceptos del motor | [`ConceptosMotor/ejemplos/`](./ConceptosMotor/ejemplos/) | definiciones por despliegue, versiones, iniciar por clave o id, suspender, ejecuciones |
 | Propiedades de actividad | [`PropiedadesActividad/ejemplos/`](./PropiedadesActividad/ejemplos/) | multiinstancia (colección, cardinalidad, condición de terminación), asíncrona, dead letter y su reintento, Exclusiva en el editor, compensación, prioridad/categoría/vencimiento, iniciador puede completar y reasignación desactivada |
+| Identidad y permisos | [`IdentidadPermisos/ejemplos/probar.py`](./IdentidadPermisos/ejemplos/probar.py) | tenencia, grupos de sistema y funcionales, qué abre `tenant-admin` frente a `tenant-admin-api`, que la capacidad funciona en cualquier grupo (también funcional y relacionado), capacidades propias, quién ve una solicitud, suplantación (quién puede, qué cambia y qué no, a nombre de quién quedan las acciones). Necesita además `APS_TEST_PASS` |
 | Java | [`EjemplosJava/`](./EjemplosJava/README.md) | las 7 clases Java desplegadas en un jar |
 
 **Requisitos:** Python 3 (sin librerías extra; el cliente es [`herramientas/aps.py`](./herramientas/aps.py)) y un APS 24.4.0 de pruebas. **No los ejecutes contra un servidor compartido**: crean y borran despliegues.
@@ -156,6 +159,7 @@ PUT  /api/enterprise/app-definitions/{appId}      {"appDefinition":{"name":"Mi A
 | [`Listeners/ejemplos/eventListenersDemo.bpmn20.xml`](./Listeners/ejemplos/eventListenersDemo.bpmn20.xml) | `eventListenersDemo` | ninguno |
 | [`Listeners/ejemplos/eventListenersError.bpmn20.xml`](./Listeners/ejemplos/eventListenersError.bpmn20.xml) | `eventListenersError` | ninguno: al iniciarlo, el error cancela la tarea y termina |
 | [`EjemplosJava/procesos/javaDemo.bpmn20.xml`](./EjemplosJava/procesos/javaDemo.bpmn20.xml) | `javaDemo`, `pedidoJava`, `pagadorJava`, `alertadorJava` (4 procesos) | **antes** desplegar `training-aps-ejemplos.jar` y reiniciar ([cómo](./EjemplosJava/README.md#compilar-y-desplegar)); `monto` al iniciar `javaDemo`; `pedidoId` e `importe` en `pagadorJava`; con `el.whitelisting.enabled=true`, añadir `DelegateExecution.*` a `call-whitelist.conf` para `alertadorJava` ([detalle](./EjemplosJava/README.md#compilar-y-desplegar)) |
+| [`IdentidadPermisos/ejemplos/solicitudIdentidad.bpmn20.xml`](./IdentidadPermisos/ejemplos/solicitudIdentidad.bpmn20.xml) | `solicitudIdentidad` | cambiar `GRUPO_APROBADORES` por el id de un grupo funcional (`probar.py` lo hace solo); por el App Designer, elegir el grupo en **Grupos candidatos** |
 
 # Referencias
 

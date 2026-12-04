@@ -15,11 +15,11 @@ except KeyError:
     sys.exit('Define APS_USER y APS_PASS (ver README de la capacitación).')
 
 
-def call(method, path, body=None, files=None, ok=(200, 201, 204), user=None):
+def call(method, path, body=None, files=None, ok=(200, 201, 204), user=None, headers=None):
     """Devuelve (status, json|texto). Lanza AssertionError si el status no está en `ok` (ok=None: no validar).
-    user=(email, clave) llama como otro usuario en vez de APS_USER."""
+    user=(email, clave) llama como otro usuario en vez de APS_USER. headers: cabeceras extra (p. ej. de suplantación)."""
     auth = AUTH if user is None else 'Basic ' + base64.b64encode(f'{user[0]}:{user[1]}'.encode()).decode()
-    headers, data = {'Authorization': auth}, None
+    headers, data = {**(headers or {}), 'Authorization': auth}, None
     if files:  # multipart: {'file': (nombre, bytes)}
         b = uuid.uuid4().hex
         name, content = files['file']
