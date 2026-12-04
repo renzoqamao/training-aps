@@ -12,6 +12,7 @@
   <modules>
     <module>comun</module>
     <module>historico</module>
+    <module>grupos</module>
   </modules>
 
   <properties>

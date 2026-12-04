@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- «Revisar» va a la cola del grupo funcional «Capacitación Revisores», buscado por nombre al crear la tarea
+     (customGrupos): el mismo BPMN sirve en cualquier ambiente, aunque el id del grupo cambie. -->
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:activiti="http://activiti.org/bpmn"
+             targetNamespace="http://training.aps/grupos">
+  <process id="gruposDemo" name="Grupos por nombre" isExecutable="true">
+    <startEvent id="inicio"/>
+    <sequenceFlow id="f1" sourceRef="inicio" targetRef="revisar"/>
+    <userTask id="revisar" name="Revisar" activiti:candidateGroups="${customGrupos.id(execution, 'Capacitación Revisores')}"/>
+    <sequenceFlow id="f2" sourceRef="revisar" targetRef="fin"/>
+    <endEvent id="fin"/>
+  </process>
+</definitions>

@@ -1,0 +1,10 @@
+{
+  "es": {
+    "custom-group-manager": "Gestionar jefes de grupo",
+    "custom-group-manager-DESCRIPTION": "Poner o quitar el jefe de los grupos funcionales de la tenencia"
+  },
+  "en": {
+    "custom-group-manager": "Manage group managers",
+    "custom-group-manager-DESCRIPTION": "Set or remove the manager of the functional groups of the tenant"
+  }
+}

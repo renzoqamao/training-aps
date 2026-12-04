@@ -1,0 +1,33 @@
+{
+  "tags": [
+    {"name": "custom-grupos", "description": "Módulo grupos (training-aps/ExtensionesPropias): jefe de un grupo funcional con la capacidad custom-group-manager, sin ser administrador."}
+  ],
+  "paths": {
+    "/activiti-app/api/enterprise/custom/groups/{groupId}/manager/{userId}": {
+      "put": {
+        "tags": ["custom-grupos"],
+        "summary": "Poner el jefe de un grupo funcional",
+        "description": "Requiere la capacidad custom-group-manager o administrar la tenencia. Sólo grupos funcionales (un grupo de sistema da 400).",
+        "operationId": "customPonerJefe",
+        "parameters": [
+          {"name": "groupId", "in": "path", "required": true, "schema": {"type": "integer", "format": "int64"}},
+          {"name": "userId", "in": "path", "required": true, "schema": {"type": "integer", "format": "int64"}}
+        ],
+        "responses": {"200": {"description": "OK"}, "400": {"description": "Grupo de sistema o usuario de otra tenencia"}, "403": {"description": "Sin la capacidad"}, "404": {"description": "Grupo inexistente"}},
+        "security": [{"basicAuth": ["global"]}]
+      },
+      "delete": {
+        "tags": ["custom-grupos"],
+        "summary": "Quitar el jefe de un grupo funcional",
+        "description": "Mismos permisos y reglas que PUT.",
+        "operationId": "customQuitarJefe",
+        "parameters": [
+          {"name": "groupId", "in": "path", "required": true, "schema": {"type": "integer", "format": "int64"}},
+          {"name": "userId", "in": "path", "required": true, "schema": {"type": "integer", "format": "int64"}}
+        ],
+        "responses": {"200": {"description": "OK"}, "400": {"description": "Grupo de sistema o usuario de otra tenencia"}, "403": {"description": "Sin la capacidad"}, "404": {"description": "Grupo inexistente"}},
+        "security": [{"basicAuth": ["global"]}]
+      }
+    }
+  }
+}
