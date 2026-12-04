@@ -4,9 +4,11 @@ import com.activiti.domain.idm.User;
 import com.activiti.security.SecurityUtils;
 import com.activiti.service.api.UserService;
 import com.capacitacion.comun.ErrorPropio;
+import com.capacitacion.comun.FiltroVisibilidad;
 import com.capacitacion.comun.RegistroCapacidades;
 import org.activiti.engine.TaskService;
 import org.activiti.engine.task.Task;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
@@ -21,10 +23,12 @@ public class SupervisorTareasService {
 
     private final TaskService taskService;
     private final UserService userService;
+    private final ObjectProvider<FiltroVisibilidad> filtro; // módulo ambitos, si está instalado
 
-    public SupervisorTareasService(TaskService taskService, UserService userService) {
+    public SupervisorTareasService(TaskService taskService, UserService userService, ObjectProvider<FiltroVisibilidad> filtro) {
         this.taskService = taskService;
         this.userService = userService;
+        this.filtro = filtro;
     }
 
     public Map<String, Object> asignar(String taskId, Long asignado) {
@@ -51,7 +55,9 @@ public class SupervisorTareasService {
     private Task tarea(String taskId, User yo) {
         Task t = taskService.createTaskQuery().taskId(taskId).singleResult();
         // shortcut: APS nombra la tenencia del motor "tenant_<id>"; revisar si se usa multitenencia con otro esquema
-        if (t == null || !("tenant_" + yo.getTenantId()).equals(t.getTenantId())) {
+        FiltroVisibilidad f = filtro.getIfAvailable();
+        if (t == null || !("tenant_" + yo.getTenantId()).equals(t.getTenantId())
+                || (f != null && !f.permite(t.getProcessInstanceId(), yo))) { // fuera de su ámbito: como si no existiera
             throw new ErrorPropio(ErrorPropio.NO_ENCONTRADO, "Tarea activa no encontrada: " + taskId);
         }
         return t;

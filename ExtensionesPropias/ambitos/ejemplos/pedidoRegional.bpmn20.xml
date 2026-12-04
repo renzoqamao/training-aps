@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Un pedido con la variable "region" (NORTE o SUR) y una tarea en la cola del grupo ${grupo}. -->
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:activiti="http://activiti.org/bpmn"
+             targetNamespace="http://training.aps/ambitos">
+  <process id="pedidoRegional" name="Pedido regional" isExecutable="true">
+    <startEvent id="inicio"/>
+    <sequenceFlow id="f1" sourceRef="inicio" targetRef="atender"/>
+    <userTask id="atender" name="Atender pedido" activiti:candidateGroups="${grupo}"/>
+    <sequenceFlow id="f2" sourceRef="atender" targetRef="fin"/>
+    <endEvent id="fin"/>
+  </process>
+</definitions>

@@ -16,6 +16,7 @@ import com.activiti.service.runtime.InvolvementQueryHelper;
 import com.activiti.service.runtime.PageInfo;
 import com.activiti.service.runtime.PermissionService;
 import com.activiti.util.TenantHelper;
+import com.capacitacion.comun.FiltroVisibilidad;
 import com.capacitacion.comun.RegistroCapacidades;
 import org.activiti.engine.HistoryService;
 import org.activiti.engine.history.HistoricProcessInstance;
@@ -27,6 +28,7 @@ import org.activiti.engine.impl.persistence.entity.HistoricProcessInstanceEntity
 import org.activiti.engine.impl.persistence.entity.HistoricTaskInstanceEntity;
 import org.activiti.engine.impl.persistence.entity.HistoricVariableInstanceEntity;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -75,6 +77,10 @@ public class HistoricoService {
     @Autowired
     private RegistroCapacidades capacidades;
 
+    /** Módulo ambitos, si está instalado: recorta lo que ve una capacidad propia que ve todo. */
+    @Autowired
+    private ObjectProvider<FiltroVisibilidad> filtro;
+
     /** Igual que la pública, pero las capacidades propias que ven todo cuentan como "administra la tenencia". */
     private boolean veTodoElTenant(User yo) {
         return SecurityUtils.currentUserCanManageTenant(yo.getTenantId()) || capacidades.usuarioVeTodoElHistorico();
@@ -106,6 +112,7 @@ public class HistoricoService {
         if (!SecurityUtils.currentUserIsTenantManager()) {
             User yo = SecurityUtils.getCurrentUserObject();
             if (!veTodoElTenant(yo)) InvolvementQueryHelper.applyProcessInvolvement(q, yo.getId(), userService);
+            else filtro.ifAvailable(f -> f.procesos(q, yo));
             q.processInstanceTenantId(TenantHelper.getTenantIdForUser(yo));
         }
 
@@ -206,6 +213,8 @@ public class HistoricoService {
                         q.taskInvolvedUser(miId);
                     }
                 }
+            } else {
+                filtro.ifAvailable(f -> f.tareas(q, yo));
             }
         }
         if (StringUtils.isNotEmpty(r.getProcessInstanceId())) q.processInstanceId(r.getProcessInstanceId());

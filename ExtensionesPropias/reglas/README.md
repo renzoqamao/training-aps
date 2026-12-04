@@ -79,7 +79,16 @@ Si el archivo nuevo tiene un error (JSON mal escrito, zona horaria inválida), *
 
 ### Lo que puede usar una condición
 
-Es una expresión SpEL de sólo lectura: puede comparar, combinar con `and`, `or` y `!`, y llamar a métodos de los valores (`.trim()`, `.isBefore(...)`), pero no puede crear objetos ni usar clases.
+La condición es una expresión **SpEL** (*Spring Expression Language*, el lenguaje de expresiones de Spring, el framework sobre el que está hecho APS). Es una línea de texto que se evalúa y devuelve un valor, como una fórmula de Excel o las expresiones `${...}` del BPMN, pero con otra sintaxis. En una regla debe devolver `true` (se permite) o `false` (se rechaza).
+
+Lo básico de la sintaxis:
+- textos entre comillas simples: `'Bienes'`;
+- comparar con `==`, `!=`, `<`, `<=`, `>`, `>=`;
+- combinar con `and`, `or` y `!` (no);
+- listas con llaves: `{'Bienes', 'Servicios'}`;
+- llamar a métodos del valor: `.trim()`, `.isBefore(...)`.
+
+El módulo la evalúa en modo **sólo lectura**: la condición puede leer variables y comparar, pero no puede crear objetos, llamar a clases de Java ni modificar nada. Así, quien edita el archivo no puede ejecutar código en el servidor.
 
 | Función | Devuelve |
 |---|---|

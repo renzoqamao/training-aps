@@ -46,7 +46,7 @@ private boolean veTodoElTenant(User yo) {
 }
 ```
 
-`usuarioVeTodoElHistorico()` (módulo comun) mira todas las capacidades propias declaradas con `veTodoElHistorico = true`. Hoy es sólo `custom-historic-all`; el [módulo 4](../supervision/README.md) agrega otra sin tocar este código.
+`usuarioVeTodoElHistorico()` (módulo comun) mira todas las capacidades propias declaradas con `veTodoElHistorico = true`. Hoy es sólo `custom-historic-all`; el [módulo 4](../supervision/README.md) agrega otra sin tocar este código. Con el [módulo 6](../ambitos/README.md), quien ve todo por una capacidad propia puede quedar limitado a una parte (por ejemplo, a una región).
 
 ## Uso
 

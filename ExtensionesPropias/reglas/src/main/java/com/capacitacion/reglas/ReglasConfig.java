@@ -1,6 +1,7 @@
 package com.capacitacion.reglas;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -74,6 +75,7 @@ public class ReglasConfig {
     private final ObjectMapper om = new ObjectMapper();
     private volatile long leido = -1;
     private volatile Reglas reglas = VACIAS;
+    private volatile JsonNode crudo = om.createObjectNode();
 
     public ReglasConfig() {
         String ruta = System.getProperty("custom.reglas.archivo",
@@ -96,14 +98,23 @@ public class ReglasConfig {
         return reglas;
     }
 
+    /** Otra sección del archivo, para otros módulos (por ejemplo "ambitos"); MissingNode si no está. */
+    public JsonNode seccion(String nombre) {
+        actuales();
+        return crudo.path(nombre);
+    }
+
     private Reglas leer(long mod) {
         if (mod == 0) {
             log.info("Sin {}: no se aplican reglas propias", archivo);
+            crudo = om.createObjectNode();
             return VACIAS;
         }
         try {
-            Reglas r = om.readValue(archivo, Reglas.class);
+            JsonNode n = om.readTree(archivo);
+            Reglas r = om.treeToValue(n, Reglas.class);
             r.zona(); // valida la zona horaria al cargar
+            crudo = n;
             log.info("Reglas propias cargadas: aprobación {}, reasignación {}, {} validaciones",
                     r.restringirAprobacion(), r.restringirReasignacion(), r.validaciones().size());
             return r;
