@@ -44,6 +44,8 @@
 
 17. [Identidad y permisos: tenencia, organización, capacidades, visibilidad y suplantación](./IdentidadPermisos/identidadPermisos.md)
 
+18. [Extensiones propias: un módulo por funcionalidad (capacidades, histórico, grupos, supervisión, reglas, ámbitos, correo y ACS)](./ExtensionesPropias/README.md)
+
 # Ejemplos ejecutables
 
 Varias secciones incluyen una carpeta `ejemplos/` con procesos BPMN y un script `probar.py` que los despliega, los recorre, **comprueba el resultado** (líneas `OK` / `FALLO`) y limpia lo que creó. Todos se probaron en APS 24.4.0.
