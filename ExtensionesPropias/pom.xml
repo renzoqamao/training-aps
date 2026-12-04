@@ -16,6 +16,7 @@
     <module>supervision</module>
     <module>reglas</module>
     <module>ambitos</module>
+    <module>integraciones</module>
   </modules>
 
   <properties>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Un pedido: quien lo inicia adjunta los documentos y, al completar «Adjuntar», avisa por correo y publica sus documentos en ACS.
+     Ninguna de las dos tareas de servicio detiene el proceso: el resultado queda en correoResultado y acsPublicacion. -->
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:activiti="http://activiti.org/bpmn"
+             targetNamespace="http://training.aps/integraciones">
+  <process id="pedidoIntegrado" name="Pedido con correo y ACS" isExecutable="true">
+    <startEvent id="inicio" activiti:initiator="iniciador"/>
+    <sequenceFlow id="f1" sourceRef="inicio" targetRef="adjuntar"/>
+    <userTask id="adjuntar" name="Adjuntar documentos" activiti:assignee="${iniciador}"/>
+    <sequenceFlow id="f2" sourceRef="adjuntar" targetRef="avisar"/>
+    <serviceTask id="avisar" name="Avisar por correo"
+                 activiti:expression="${customCorreo.enviar(execution, '{correoSolicitante}', '', 'Pedido {numero}', '&lt;p&gt;Su pedido {numero} por {monto} fue registrado.&lt;/p&gt;')}"/>
+    <sequenceFlow id="f3" sourceRef="avisar" targetRef="publicar"/>
+    <serviceTask id="publicar" name="Publicar en ACS"
+                 activiti:expression="${customAcs.publicar(execution, 'Capacitacion-'.concat(numero))}"/>
+    <sequenceFlow id="f4" sourceRef="publicar" targetRef="fin"/>
+    <endEvent id="fin"/>
+  </process>
+</definitions>

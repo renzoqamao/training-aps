@@ -10,6 +10,7 @@ Extensiones Java para APS 24.4.0, **un módulo por funcionalidad**. Cada módulo
 | 4 | `supervision` | Reasignar o liberar cualquier tarea sin poder completarla (`custom-task-supervisor`) | 1 (y 2 para encontrar las tareas) | [supervision](./supervision/README.md) |
 | 5 | `reglas` | Validaciones, aprobación y reasignación restringidas desde `custom-reglas.json`, sin reiniciar; capacidades `custom-task-approver` y `custom-task-reassign` | 1 | [reglas](./reglas/README.md) |
 | 6 | `ambitos` | Recorta lo que ven `custom-historic-all` y `custom-task-supervisor` según una variable del proceso (sección `ambitos` de `custom-reglas.json`) | 1, 2, 5 (y 4) | [ambitos](./ambitos/README.md) |
+| 7 | `integraciones` | Beans `customCorreo` y `customAcs`: correo y publicación en ACS que nunca detienen el proceso (propiedades `email.*` y `custom.acs.*`) | — | [integraciones](./integraciones/README.md) |
 
 Todo se probó en APS 24.4.0. Las capacidades, endpoints y variables usan el prefijo `custom` para distinguirlos de los de APS.
 
