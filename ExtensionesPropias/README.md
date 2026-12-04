@@ -7,6 +7,7 @@ Extensiones Java para APS 24.4.0, **un módulo por funcionalidad**. Cada módulo
 | 1 | `comun` | Base: capacidades propias, errores con mensaje, endpoints en el Swagger de APS | — | [comun](./comun/README.md) |
 | 2 | `historico` | `historic-*/query` sin el 500 ni el recorte de variables; capacidad `custom-historic-all` | 1 | [historico](./historico/README.md) |
 | 3 | `grupos` | Jefe de un grupo funcional sin ser administrador (`custom-group-manager`); bean `customGrupos` para usar grupos por nombre en el BPMN | 1 | [grupos](./grupos/README.md) |
+| 4 | `supervision` | Reasignar o liberar cualquier tarea sin poder completarla (`custom-task-supervisor`) | 1 (y 2 para encontrar las tareas) | [supervision](./supervision/README.md) |
 
 Todo se probó en APS 24.4.0. Las capacidades, endpoints y variables usan el prefijo `custom` para distinguirlos de los de APS.
 

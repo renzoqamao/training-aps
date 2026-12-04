@@ -1,0 +1,51 @@
+{
+  "tags": [
+    {"name": "custom-supervision", "description": "Módulo supervision (training-aps/ExtensionesPropias): reasignar o liberar cualquier tarea activa de la tenencia con la capacidad custom-task-supervisor, sin ser administrador y sin poder completarla."}
+  ],
+  "components": {
+    "schemas": {
+      "CustomTareaSupervisada": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "assignee": {"type": "string", "description": "Id del usuario asignado, o \"null\" si quedó en la cola"}
+        }
+      }
+    }
+  },
+  "paths": {
+    "/activiti-app/api/enterprise/custom/tasks/{taskId}/action/assign": {
+      "put": {
+        "tags": ["custom-supervision"],
+        "summary": "Reasignar una tarea activa",
+        "description": "Requiere la capacidad custom-task-supervisor. El supervisor no necesita participar en la tarea.",
+        "operationId": "customSupervisarAsignar",
+        "parameters": [{"name": "taskId", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["assignee"], "properties": {"assignee": {"type": "integer", "format": "int64", "description": "Id del usuario"}}}}}},
+        "responses": {
+          "200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/CustomTareaSupervisada"}}}},
+          "400": {"description": "Falta assignee o el usuario no es de la tenencia"},
+          "403": {"description": "Sin la capacidad"},
+          "404": {"description": "Tarea inexistente, terminada o de otra tenencia"}
+        },
+        "security": [{"basicAuth": ["global"]}]
+      }
+    },
+    "/activiti-app/api/enterprise/custom/tasks/{taskId}/action/unclaim": {
+      "put": {
+        "tags": ["custom-supervision"],
+        "summary": "Liberar una tarea (vuelve a la cola de sus candidatos)",
+        "description": "Requiere la capacidad custom-task-supervisor.",
+        "operationId": "customSupervisarLiberar",
+        "parameters": [{"name": "taskId", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {
+          "200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/CustomTareaSupervisada"}}}},
+          "403": {"description": "Sin la capacidad"},
+          "404": {"description": "Tarea inexistente, terminada o de otra tenencia"}
+        },
+        "security": [{"basicAuth": ["global"]}]
+      }
+    }
+  }
+}

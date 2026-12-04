@@ -13,6 +13,7 @@
     <module>comun</module>
     <module>historico</module>
     <module>grupos</module>
+    <module>supervision</module>
   </modules>
 
   <properties>

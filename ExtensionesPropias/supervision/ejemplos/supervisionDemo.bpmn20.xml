@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Una tarea en la cola del grupo cuyo id llega en la variable "grupo": el supervisor la mueve sin participar en ella. -->
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:activiti="http://activiti.org/bpmn"
+             targetNamespace="http://training.aps/supervision">
+  <process id="supervisionDemo" name="Supervisión demo" isExecutable="true">
+    <startEvent id="inicio"/>
+    <sequenceFlow id="f1" sourceRef="inicio" targetRef="atender"/>
+    <userTask id="atender" name="Atender" activiti:candidateGroups="${grupo}"/>
+    <sequenceFlow id="f2" sourceRef="atender" targetRef="fin"/>
+    <endEvent id="fin"/>
+  </process>
+</definitions>
