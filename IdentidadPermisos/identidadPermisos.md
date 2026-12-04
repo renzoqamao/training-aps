@@ -123,10 +123,12 @@ En resumen:
 
 **No: lo que cuenta es la capacidad, no el grupo que la tiene.** Comprobado (secciones 3b, 3c y 3d del script):
 
+> **«Administración de tenencias de este grupo» no quiere decir «administrar este grupo».** Así aparece `tenant-admin` en la interfaz en español, y hay que leerlo como «los miembros de este grupo administran la tenencia». Quien la recibe administra **toda** la tenencia (todos los usuarios, grupos e instancias), no sólo el grupo donde está la capacidad. APS no tiene un «administrador de un grupo». Lo más parecido es el **jefe** de un grupo funcional, que ve el trabajo de su equipo pero no administra nada ([sección 5](#qué-ve-cada-uno)).
+
 | Dónde está la capacidad | ¿Funciona? | Comprobado |
 |---|---|---|
 | En el grupo **Administrators** que trae APS (o uno propio con las mismas capacidades, como un grupo «Superusuarios») | ✅ Da `tenant-admin`, `tenant-admin-api` **y además** el resto: App Designer, Analytics, modelos de todos, publicar en el panel, licencia | elena, sólo con `tenant-admin` en Auditores, ve el mismo histórico que admin (1060 instancias en la prueba) |
-| En un **grupo de sistema propio** (Auditores, Integraciones) | ✅ Exactamente el efecto de esa capacidad, nada más | secciones 3 y 3b |
+| En un **grupo de sistema propio** (Auditores, Integraciones) | ✅ Exactamente el efecto de esa capacidad, nada más. `tenant-admin` en Auditores da lo mismo que en Administrators; la diferencia de Administrators son sus **otras** capacidades | secciones 3 y 3b |
 | En un **grupo funcional**, puesta por API | ✅ **También funciona**, aunque la interfaz no lo ofrece en la pestaña Organización | con `tenant-admin-api` en Aprobadores, bruno entra a la API del motor; con `tenant-admin`, administra usuarios |
 | En un grupo de sistema **relacionado** con un grupo funcional | ✅ Los miembros del funcional la heredan sin figurar como miembros | sección 3c |
 | Al **quitarla** (del grupo o la relación) | Se pierde al instante, sin volver a entrar | secciones 3b y 3c |
