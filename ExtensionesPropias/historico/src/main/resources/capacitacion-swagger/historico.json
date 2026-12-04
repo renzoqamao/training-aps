@@ -1,0 +1,89 @@
+{
+  "tags": [
+    {
+      "name": "custom-historic",
+      "description": "Módulo historico (training-aps/ExtensionesPropias): réplica de historic-*/query de la API pública. Con la capacidad custom-historic-all se ve todo el histórico de la tenencia sin ser administrador; las variables no dan 500 ni se recortan."
+    }
+  ],
+  "paths": {
+    "/activiti-app/api/enterprise/custom/historic-process-instances/query": {
+      "post": {
+        "tags": [
+          "custom-historic"
+        ],
+        "summary": "Query historic process instances (custom)",
+        "description": "Mismo body, filtros, paginación y respuesta que POST /enterprise/historic-process-instances/query. Sin la capacidad custom-historic-all: sólo las instancias en las que participa el usuario (igual que la pública). Con ella o siendo administrador de la tenencia: todas las de la tenencia.",
+        "operationId": "customQueryHistoricProcessInstances",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoricProcessInstanceQueryRepresentation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListDataRepresentation«ProcessInstanceRepresentation»"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": [
+              "global"
+            ]
+          }
+        ]
+      }
+    },
+    "/activiti-app/api/enterprise/custom/historic-tasks/query": {
+      "post": {
+        "tags": [
+          "custom-historic"
+        ],
+        "summary": "Query historic tasks (custom)",
+        "description": "Mismo body, filtros, paginación y respuesta que POST /enterprise/historic-tasks/query, pero includeProcessVariables / includeTaskLocalVariables no dan 500 con la página llena o start > 0. Sin la capacidad custom-historic-all: sólo las tareas en las que participa el usuario, y 403 si pide un processInstanceId que no puede leer (igual que la pública). Con ella o siendo administrador de la tenencia: todas las de la tenencia.",
+        "operationId": "customQueryHistoricTasks",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoricTaskInstanceQueryRepresentation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListDataRepresentation«TaskRepresentation»"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin la capacidad: el processInstanceId pedido no es visible para el usuario"
+          }
+        },
+        "security": [
+          {
+            "basicAuth": [
+              "global"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

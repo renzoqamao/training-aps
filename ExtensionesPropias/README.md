@@ -5,6 +5,7 @@ Extensiones Java para APS 24.4.0, **un módulo por funcionalidad**. Cada módulo
 | # | Módulo | Qué agrega | Necesita | Guía |
 |---|---|---|---|---|
 | 1 | `comun` | Base: capacidades propias, errores con mensaje, endpoints en el Swagger de APS | — | [comun](./comun/README.md) |
+| 2 | `historico` | `historic-*/query` sin el 500 ni el recorte de variables; capacidad `custom-historic-all` | 1 | [historico](./historico/README.md) |
 
 Todo se probó en APS 24.4.0. Las capacidades, endpoints y variables usan el prefijo `custom` para distinguirlos de los de APS.
 

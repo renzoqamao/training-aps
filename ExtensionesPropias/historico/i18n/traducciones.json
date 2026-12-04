@@ -1,0 +1,10 @@
+{
+  "es": {
+    "custom-historic-all": "Consultar el histórico de todas las instancias",
+    "custom-historic-all-DESCRIPTION": "Ver el histórico de procesos y tareas de toda la tenencia sin ser administrador"
+  },
+  "en": {
+    "custom-historic-all": "Query the history of all instances",
+    "custom-historic-all-DESCRIPTION": "View the process and task history of the whole tenant without being an administrator"
+  }
+}
