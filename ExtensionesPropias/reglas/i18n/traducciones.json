@@ -1,0 +1,14 @@
+{
+  "es": {
+    "custom-task-approver": "Aprobar cualquier tarea",
+    "custom-task-approver-DESCRIPTION": "Completar tareas de procesos con aprobación restringida aunque no le hayan sido asignadas",
+    "custom-task-reassign": "Reasignar cualquier tarea",
+    "custom-task-reassign-DESCRIPTION": "Reasignar tareas de procesos con reasignación restringida"
+  },
+  "en": {
+    "custom-task-approver": "Approve any task",
+    "custom-task-approver-DESCRIPTION": "Complete tasks of processes with restricted approval even if not assigned to them",
+    "custom-task-reassign": "Reassign any task",
+    "custom-task-reassign-DESCRIPTION": "Reassign tasks of processes with restricted reassignment"
+  }
+}

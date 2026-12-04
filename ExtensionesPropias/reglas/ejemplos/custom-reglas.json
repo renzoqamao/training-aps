@@ -1,0 +1,19 @@
+{
+  "zonaHoraria": "America/Lima",
+  "restringirAprobacion": ["solicitudCompra"],
+  "restringirReasignacion": ["solicitudCompra"],
+  "validaciones": [
+    {"nombre": "monto positivo", "proceso": "solicitudCompra", "evento": "inicio",
+     "condicion": "var('monto') != null and var('monto') > 0",
+     "mensaje": "Indique un monto mayor a cero"},
+    {"nombre": "montos altos", "proceso": "solicitudCompra", "evento": "inicio",
+     "condicion": "var('monto') <= 5000 or enGrupo('Compradores senior')",
+     "mensaje": "Sólo el grupo Compradores senior puede pedir compras de más de 5000"},
+    {"nombre": "entrega en día hábil", "proceso": "solicitudCompra", "tarea": "aprobar", "evento": "completar",
+     "condicion": "!esFinDeSemana(var('fechaEntrega'))",
+     "mensaje": "La fecha de entrega no puede caer en sábado ni domingo"},
+    {"nombre": "entrega futura", "proceso": "*", "evento": "inicio",
+     "condicion": "var('fechaEntrega') == null or !fecha(var('fechaEntrega')).isBefore(hoy())",
+     "mensaje": "La fecha de entrega no puede ser anterior a hoy"}
+  ]
+}

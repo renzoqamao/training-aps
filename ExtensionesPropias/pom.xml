@@ -14,6 +14,7 @@
     <module>historico</module>
     <module>grupos</module>
     <module>supervision</module>
+    <module>reglas</module>
   </modules>
 
   <properties>

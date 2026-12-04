@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tres variantes del mismo proceso para probar las reglas (ids de elemento únicos en todo el archivo):
+     solicitudCompra: la tarea nace asignada a ${asignado} y con el grupo ${grupo} como candidato;
+     compraCola:      la tarea nace en la cola de ${grupo} (sin asignado);
+     compraLibre:     como solicitudCompra, pero sin reglas en custom-reglas.json. -->
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:activiti="http://activiti.org/bpmn"
+             targetNamespace="http://training.aps/reglas">
+  <process id="solicitudCompra" name="Solicitud de compra" isExecutable="true">
+    <startEvent id="inicio"/>
+    <sequenceFlow id="f1" sourceRef="inicio" targetRef="aprobar"/>
+    <userTask id="aprobar" name="Aprobar compra" activiti:assignee="${asignado}" activiti:candidateGroups="${grupo}"/>
+    <sequenceFlow id="f2" sourceRef="aprobar" targetRef="fin"/>
+    <endEvent id="fin"/>
+  </process>
+
+  <process id="compraCola" name="Compra en cola" isExecutable="true">
+    <startEvent id="colaInicio"/>
+    <sequenceFlow id="colaF1" sourceRef="colaInicio" targetRef="colaAprobar"/>
+    <userTask id="colaAprobar" name="Aprobar compra (cola)" activiti:candidateGroups="${grupo}"/>
+    <sequenceFlow id="colaF2" sourceRef="colaAprobar" targetRef="colaFin"/>
+    <endEvent id="colaFin"/>
+  </process>
+
+  <process id="compraLibre" name="Compra sin reglas" isExecutable="true">
+    <startEvent id="libreInicio"/>
+    <sequenceFlow id="libreF1" sourceRef="libreInicio" targetRef="libreAprobar"/>
+    <userTask id="libreAprobar" name="Aprobar compra (libre)" activiti:assignee="${asignado}" activiti:candidateGroups="${grupo}"/>
+    <sequenceFlow id="libreF2" sourceRef="libreAprobar" targetRef="libreFin"/>
+    <endEvent id="libreFin"/>
+  </process>
+</definitions>
