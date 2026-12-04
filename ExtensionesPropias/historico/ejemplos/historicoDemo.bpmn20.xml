@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Procesos para la prueba del histórico: una tarea con prioridad, vencimiento y descripción, y un padre que la llama
+     como subproceso (para superProcessInstanceId / excludeSubprocesses). Ids de elemento únicos en todo el archivo. -->
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:activiti="http://activiti.org/bpmn"
+             targetNamespace="http://training.aps/historico">
+  <process id="historicoDemo" name="Histórico demo" isExecutable="true">
+    <startEvent id="inicio"/>
+    <sequenceFlow id="f1" sourceRef="inicio" targetRef="revisar"/>
+    <userTask id="revisar" name="Revisar" activiti:priority="${prioridad}" activiti:dueDate="${vence}">
+      <documentation>Revisar la solicitud</documentation>
+    </userTask>
+    <sequenceFlow id="f2" sourceRef="revisar" targetRef="fin"/>
+    <endEvent id="fin"/>
+  </process>
+
+  <process id="historicoPadre" name="Histórico padre" isExecutable="true">
+    <startEvent id="pInicio"/>
+    <sequenceFlow id="pF1" sourceRef="pInicio" targetRef="pLlamar"/>
+    <callActivity id="pLlamar" name="Llamar demo" calledElement="historicoDemo">
+      <extensionElements>
+        <activiti:in source="monto" target="monto"/>
+        <activiti:in source="prioridad" target="prioridad"/>
+        <activiti:in source="vence" target="vence"/>
+      </extensionElements>
+    </callActivity>
+    <sequenceFlow id="pF2" sourceRef="pLlamar" targetRef="pFin"/>
+    <endEvent id="pFin"/>
+  </process>
+</definitions>

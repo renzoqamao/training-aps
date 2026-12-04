@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.capacitacion.aps</groupId>
+    <artifactId>extensiones-propias</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>reglas</artifactId>
+  <name>Extensiones propias: reglas en custom-reglas.json (validaciones, aprobación y reasignación restringidas)</name>
+
+  <dependencies>
+    <!-- provided: en el servidor la trae extensiones-comun.jar -->
+    <dependency>
+      <groupId>com.capacitacion.aps</groupId>
+      <artifactId>comun</artifactId>
+    </dependency>
+  </dependencies>
+</project>

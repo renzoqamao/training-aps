@@ -1,0 +1,7 @@
+{
+  "ambitos": [
+    {"grupo": "Supervisores Norte", "variable": "region", "valores": ["NORTE"]},
+    {"grupo": "Supervisores Sur", "variable": "region", "valores": ["SUR"]},
+    {"grupo": "Gerencia comercial", "variable": "region", "valores": ["NORTE", "SUR"]}
+  ]
+}

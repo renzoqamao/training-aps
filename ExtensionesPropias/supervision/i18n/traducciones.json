@@ -1,0 +1,10 @@
+{
+  "es": {
+    "custom-task-supervisor": "Supervisar tareas",
+    "custom-task-supervisor-DESCRIPTION": "Ver y reasignar o liberar cualquier tarea de la tenencia, sin poder completarla"
+  },
+  "en": {
+    "custom-task-supervisor": "Supervise tasks",
+    "custom-task-supervisor-DESCRIPTION": "View and reassign or release any task of the tenant, without completing it"
+  }
+}
